@@ -96,13 +96,7 @@ Ordewell keeps its state in `~/.ordewell` and in `.ordewell/` in your project, w
 
 Ordewell's server passes its environment on to the agent sessions it starts. From version 0.14.9, Ordewell starts its server without the variables a coding agent sets for the commands it runs: Claude Code's session id, its messaging socket and token and the others like them, and Codex's and OpenCode's. So a server started by an `ordewell` command run inside Claude Code doesn't pass that session on, and the Claude Code sessions Ordewell starts for planning and tasks don't record it as their parent. A server of Ordewell 0.13.4 to 0.14.8 that is still running when you upgrade is driven by the new version as it is, old code and environment included, and that environment may hold a Claude Code session's variables. When no run is going, stop it with `ordewell stop --server` in your own terminal, and the next `/ordewell:plan` or `/ordewell:run` starts one of the new version.
 
-If Claude Code's sandbox is on, `ordewell` can't run inside it, because it starts agent sessions of its own. Add these two entries to the `sandbox` block of your Claude Code settings, or run the `ordewell` commands in your own terminal:
-
-```json
-"excludedCommands": ["ordewell *", "~/.local/bin/ordewell *"]
-```
-
-The skills write `~/.local/bin/ordewell` when Ordewell is installed there but that folder isn't on Claude Code's PATH, and the second entry covers that form.
+Ordewell doesn't run inside Claude Code's sandbox, because it starts agent sessions of its own on your logins and talks to its own local server. If the sandbox blocks an `ordewell` command, the skills tell you so and stop.
 
 ## Requirements
 

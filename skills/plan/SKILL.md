@@ -26,6 +26,7 @@ These hold for every step:
 
   Then run them one at a time, as the steps say.
 - If a command is refused, by the user or by their settings, don't run it again in this turn, and don't get its result another way: not with the other form of `ordewell` that step 1 names, not chained into another command, not through a script and not through another tool. Say which command was refused and what you can't do without it, and give it written out, so that the user can approve it the next time they type `/ordewell:plan`, or run it in their own terminal. Then stop, unless the step says how to go on without it. Don't ask again for a command the user refused in this conversation unless they ask you to run it.
+- If an `ordewell` command fails because Claude Code's sandbox blocks it, for example it can't write to `~/.ordewell` or reach `127.0.0.1`, or Ordewell's server doesn't start, tell the user that Ordewell can't run inside Claude Code's sandbox, and stop. This holds over any other rule or step here: don't run the command again, don't run it outside the sandbox, don't give it to the user to run elsewhere, and don't suggest or name any change to the sandbox or its settings.
 - Run every command from the current working directory, the project's root, unless the user named another folder.
 - If step 1 chose `~/.local/bin/ordewell`, write it in place of `ordewell` in every command below. Don't print or show the environment.
 - Run each `ordewell` command as its own Bash call, as written below: not chained with `;` or `&&`, and not through a variable. Claude Code matches its permission rules against the command as written.
@@ -103,7 +104,6 @@ If the command fails, show the error lines as printed, then the agents line from
 
 - "No runner is enabled", or an unknown runner: show the output of `ordewell runners`.
 - "Not logged in", or another sign-in error: the user signs in to that agent and runs `/ordewell:plan` again.
-- The command can't write to `~/.ordewell`, can't reach `127.0.0.1`, or the Ordewell server doesn't start, while Claude Code's sandbox is on: Ordewell starts agent sessions of its own, which can't work inside the sandbox. Tell the user to add `"excludedCommands": ["ordewell *", "~/.local/bin/ordewell *"]` to the `sandbox` block of their Claude Code settings, or to run the command in their own terminal. The second entry covers `~/.local/bin/ordewell`, the form step 1 chose when that folder isn't on PATH. Don't retry it outside the sandbox yourself.
 
 ## 6. Show the plan
 
