@@ -19,7 +19,7 @@
     "worktrees",
     "coding-agents"
   ],
-  "icon": "./assets/ordewell-icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/ordewell/ordewell-claude-plugin#readme",
   "supportUrl": "https://github.com/ordewell/ordewell-claude-plugin/issues",
   "privacyPolicyUrl": "https://ordewell.ai/docs#privacy"

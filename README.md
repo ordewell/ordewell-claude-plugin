@@ -121,4 +121,4 @@ The skills write `~/.local/bin/ordewell` when Ordewell is installed there but th
 
 ## License
 
-The plugin is licensed under the [Apache License 2.0](LICENSE). The name "Ordewell", the Ordewell wordmark and the Ordewell logos, including the icon assets/ordewell-icon.png, are not licensed under Apache-2.0: see [NOTICE](NOTICE).
+The plugin is licensed under the [Apache License 2.0](LICENSE). The name "Ordewell", the Ordewell wordmark and the Ordewell logos, including the icon .claude-plugin/icon.png, are not licensed under Apache-2.0: see [NOTICE](NOTICE).
