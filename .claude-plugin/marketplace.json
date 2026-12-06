@@ -9,6 +9,15 @@
     {
       "name": "ordewell",
       "source": "./",
+      "description": "Give Codex, OpenCode and Claude Code tasks from one plan. Type a goal, review the task graph Ordewell writes, then run its tasks side by side, each on its own git worktree.",
+      "version": "0.2.2",
+      "author": {
+        "name": "Alessandro Costanzo Ciano",
+        "url": "https://ordewell.ai"
+      },
+      "homepage": "https://ordewell.ai",
+      "repository": "https://github.com/ordewell/ordewell-claude-plugin",
+      "license": "Apache-2.0",
       "category": "development"
     }
   ]

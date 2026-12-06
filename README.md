@@ -1,5 +1,21 @@
 # Ordewell for Claude Code
 
+A Claude Code plugin with two skills, plan and run, that turn one goal into an editable plan of tasks and run them in parallel on separate git branches, through the separately installed [Ordewell](https://ordewell.ai) CLI. Apache-2.0.
+
+```
+/plugin install ordewell --marketplace ordewell/ordewell-claude-plugin
+```
+
+![Ordewell: a goal becomes a plan, then the tasks run side by side](assets/hero-plan-to-run.gif)
+
+- `/ordewell:plan <goal>` writes a plan you can read and change before anything runs.
+- `/ordewell:run` runs its tasks side by side, each on its own git branch and worktree.
+- Your branch stays as it is until you merge the run yourself.
+
+You also need the `ordewell` command-line tool, version 0.14.9 or later: see [Install](#install).
+
+## How it works
+
 Give Codex, OpenCode and Claude Code tasks from one plan, without leaving Claude Code.
 
 Type `/ordewell:plan` and a goal. [Ordewell](https://ordewell.ai) reads your repository and writes a plan: a list of tasks with what each waits for, and the coding agent and model each one is given, which Claude names for each task. You read it and change it before anything runs. Then `/ordewell:run` runs the tasks side by side, each one its own agent session on its own git branch and worktree. A task passes only when its agent reports it done, or its script exits cleanly. In a git repository, your branch stays as it is until you merge the run yourself. In a folder that isn't one, the tasks edit its files directly.
@@ -74,7 +90,7 @@ If a task stops at a checkpoint with a question, tell Claude your answer and it 
 
 To use another agent for some tasks, say so in the goal ("use Codex for the tests"), or turn it on with `ordewell runners codex on`. `ordewell runners` lists the agents Ordewell found, and whether each one is signed in. Claude gives no task to an agent that `ordewell runners` reports as not signed in: it leaves that agent out, or, if your goal names it, asks you to sign in first.
 
-## What it runs on your machine
+## Permissions
 
 The plugin is two skills: text instructions that Claude follows. It has no hooks, no MCP server, and no code of its own, and it sends nothing anywhere. On your machine, Claude runs the commands below. It writes every `ordewell` command it runs, in every turn, once a plan or a run has named its session, with `--session-id` and that session, so that it acts on that plan and not on the last one made in the folder.
 
