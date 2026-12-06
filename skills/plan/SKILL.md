@@ -1,4 +1,5 @@
 ---
+name: plan
 description: Turn one goal into an Ordewell plan you review before anything runs. Its tasks can go to Claude Code, Codex, OpenCode or any other coding agent you have installed.
 argument-hint: <goal>
 disable-model-invocation: true

@@ -1,4 +1,5 @@
 ---
+name: run
 description: Run the Ordewell plan you reviewed. Its tasks run side by side, each in its own agent session on its own git worktree, and nothing is merged into your branch.
 argument-hint: [session-id]
 disable-model-invocation: true
