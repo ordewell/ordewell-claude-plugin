@@ -6,7 +6,7 @@ A Claude Code plugin with two skills, plan and run, that turn one goal into an e
 /plugin install ordewell --marketplace ordewell/ordewell-claude-plugin
 ```
 
-![Ordewell: a goal becomes a plan, then the tasks run side by side](assets/hero-plan-to-run.gif)
+![A real run in the Ordewell terminal app: a goal becomes a plan, then Claude Code, Codex and OpenCode run its tasks side by side and the work merges](assets/hero-plan-to-run.webp)
 
 - `/ordewell:plan <goal>` writes a plan you can read and change before anything runs.
 - `/ordewell:run` runs its tasks side by side, each on its own git branch and worktree.
